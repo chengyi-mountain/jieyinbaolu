@@ -898,5 +898,15 @@ document.addEventListener('keydown',e=>{
   if(n>=0&&n<D.tiao.length) go('#/text?c='+D.tiao[n].n);
 });
 render();</script>
+<script>
+/* 影印图容错：GitHub Pages 偶发 503，自动重试三次 */
+document.addEventListener('error',function(e){var img=e.target;
+ if(!img||img.tagName!=='IMG')return;
+ var n=+(img.getAttribute('data-rt')||0);
+ if(n>=3){img.classList.add('imgerr');return;}
+ img.setAttribute('data-rt',n+1);
+ var raw=(img.getAttribute('src')||'').split('?')[0];
+ setTimeout(function(){img.src=raw+'?r='+(n+1)+'-'+Date.now();},700*(n+1));},true);
+</script>
 </body>
 </html>
