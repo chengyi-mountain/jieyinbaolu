@@ -248,6 +248,11 @@ footer b{color:var(--ink2);font-weight:500}
   .verse p .code{display:none}
   .brand span{display:none}
   .brand b{font-size:17px}
+  /* 案例三段：窄屏竖着叠，宽屏仍三栏并排 */
+  .chain .three{grid-template-columns:1fr;gap:0;margin-top:10px}
+  .chain .three div{border-left:2px solid var(--line2);padding:7px 0 7px 12px;margin:0 0 10px}
+  .chain .three div:last-child{margin-bottom:0}
+  .chain .three em{margin-bottom:2px}
   nav.main a{padding:6px 8px;font-size:13px}
   main{padding:0 16px 70px}
   .bar-row{grid-template-columns:1fr 38px;gap:2px 10px;padding:7px 0;align-items:center}
